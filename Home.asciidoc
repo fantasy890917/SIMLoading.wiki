@@ -1,13 +1,16 @@
-Welcome to the SIMLoading wiki!
+
 1.
 在 PhoneAPP 初始化时，PhoneFactory 创建了 UiccController 和 GsmCdmaPhone，前者以RIL为观察对象直接注册监听卡的状态变化，后者构造出 IccCardProxy 间接向UiccController 注册监听卡状态变化，进行相关事件处理。
+
 UiccController
 mCis[i].registerForIccStatusChanged(this, EVENT_ICC_STATUS_CHANGED, index);
 mCis[i].registerForNotAvailable(this, EVENT_RADIO_UNAVAILABLE, index);
 mCis[i].registerForIccRefresh(this, EVENT_SIM_REFRESH, index);
+
 IccCardProxy
 mUiccController = UiccController.getInstance();
 mUiccController.registerForIccChanged(this, EVENT_ICC_CHANGED, null);
+
 RIL.java
     @Override
     public void registerForIccStatusChanged(Handler h, int what, Object obj) {
