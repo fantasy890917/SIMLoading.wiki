@@ -1,0 +1,49 @@
+1.
+320:09-12 15:33:31.176  2237  2237 D UiccController: Creating UiccController
+
+372:09-12 15:33:31.324  2237  2237 D QtiTelephonyComponentFactory: makeIccCardProxy
+373:09-12 15:33:31.324  2237  2237 D TelephonyComponentFactory: makeIccCardProxy
+
+383:09-12 15:33:31.334  2237  2237 E IccCardProxy: setExternalState: set mPhoneId=0 mExternalState=NOT_READY
+385:09-12 15:33:31.335  2237  2237 D IccCardProxy: broadcastIccStateChangedIntent intent ACTION_SIM_STATE_CHANGED value=NOT_READY reason=null for mPhoneId=0
+
+491:09-12 15:33:31.755  2237  2237 D QtiTelephonyComponentFactory: makeIccCardProxy
+493:09-12 15:33:31.755  2237  2237 D TelephonyComponentFactory: makeIccCardProxy
+
+500:09-12 15:33:31.759  2237  2237 E IccCardProxy: setExternalState: set mPhoneId=1 mExternalState=NOT_READY
+502:09-12 15:33:31.761  2237  2237 D IccCardProxy: broadcastIccStateChangedIntent intent ACTION_SIM_STATE_CHANGED value=NOT_READY reason=null for mPhoneId=1
+
+599:09-12 15:33:32.218  2237  2237 D UiccController: Received EVENT_ICC_STATUS_CHANGED, calling getIccCardStatus
+600:09-12 15:33:32.219  2237  2237 D RILJ    : [3677]> GET_SIM_STATUS [SUB0]
+601:09-12 15:33:32.220  2237  2237 D UiccController: Received EVENT_ICC_STATUS_CHANGED, calling getIccCardStatus
+602:09-12 15:33:32.220  2237  2237 D RILJ    : [3678]> GET_SIM_STATUS [SUB1]
+
+610:09-12 15:33:32.225  2237  2303 D RILJ    : [3678]< GET_SIM_STATUS IccCardState {CARDSTATE_ABSENT,PINSTATE_UNKNOWN,num_apps=0,gsm_id=-1,cdma_id=-1,ims_id=-1} [SUB1]
+611:09-12 15:33:32.227  2237  2299 D RILJ    : [3677]< GET_SIM_STATUS IccCardState {CARDSTATE_PRESENT,PINSTATE_UNKNOWN,num_apps=2,gsm_id=0{APPTYPE_USIM,APPSTATE_READY,pin1=PINSTATE_DISABLED,pin2=PINSTATE_ENABLED_NOT_VERIFIED},cdma_id=-1,ims_id=-1} [SUB0]
+
+1146:09-12 15:33:33.003  2237  2237 D UiccController: Received EVENT_GET_ICC_STATUS_DONE
+
+1148:09-12 15:33:33.007  2237  2237 D UiccCard: 0 applications
+1149:09-12 15:33:33.007  2237  2237 D UiccCard: Before privilege rules: null : CARDSTATE_ABSENT
+1150:09-12 15:33:33.007  2237  2237 D UiccCard: update: radioState=RADIO_ON mLastRadioState=RADIO_UNAVAILABLE
+1151:09-12 15:33:33.007  2237  2237 D UiccController: Notifying IccChangedRegistrants
+
+1153:09-12 15:33:33.007  2237  2237 D UiccController: Received EVENT_GET_ICC_STATUS_DONE
+
+1154:09-12 15:33:33.007  2237  2237 D UiccCard: 2 applications
+1155:09-12 15:33:33.012  2237  2237 D UiccCardApplication: Creating UiccApp: {APPTYPE_USIM,APPSTATE_READY,pin1=PINSTATE_DISABLED,pin2=PINSTATE_ENABLED_NOT_VERIFIED}
+
+09-12 15:33:33.072  2237  2237 D SIMRecords: [SIMRecords] setting0 mMncLength-1
+09-12 15:33:33.072  2237  2237 D SIMRecords: [SIMRecords] SIMRecords: onRadioOffOrNotAvailable set 'gsm.sim.operator.numeric' to operator=null
+09-12 15:33:33.072  2237  2237 D SIMRecords: [SIMRecords] update icc_operator_numeric=null
+
+1165:09-12 15:33:33.075  2237  2237 D UiccCardApplication: Notifying 1 registrant: READY
+
+1170:09-12 15:33:33.082  2237  2237 D UiccCardApplication: Creating UiccApp: {APPTYPE_UNKNOWN,APPSTATE_DETECTED}
+
+09-12 15:33:33.095  2237  2237 D CAT     : CatService: registerForRecordsLoaded slotid=0 instance:Handler (com.android.internal.telephony.cat.CatService) {7dda6e9}
+09-12 15:33:33.097  2237  2237 D CAT     : CatService: Running CAT service on Slotid: 0. STK app installed:true
+
+1175:09-12 15:33:33.097  2237  2237 D UiccCard: Before privilege rules: null : CARDSTATE_PRESENT
+1177:09-12 15:33:33.102  2237  2237 D UiccCard: update: radioState=RADIO_ON mLastRadioState=RADIO_UNAVAILABLE
+1178:09-12 15:33:33.102  2237  2237 D UiccController: Notifying IccChangedRegistrants
