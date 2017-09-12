@@ -1,0 +1,42 @@
+Welcome to the SIMLoading wiki!
+1.
+在 PhoneAPP 初始化时，PhoneFactory 创建了 UiccController 和 GsmCdmaPhone，前者以RIL为观察对象直接注册监听卡的状态变化，后者构造出 IccCardProxy 间接向UiccController 注册监听卡状态变化，进行相关事件处理。
+UiccController
+mCis[i].registerForIccStatusChanged(this, EVENT_ICC_STATUS_CHANGED, index);
+mCis[i].registerForNotAvailable(this, EVENT_RADIO_UNAVAILABLE, index);
+mCis[i].registerForIccRefresh(this, EVENT_SIM_REFRESH, index);
+IccCardProxy
+mUiccController = UiccController.getInstance();
+mUiccController.registerForIccChanged(this, EVENT_ICC_CHANGED, null);
+RIL.java
+    @Override
+    public void registerForIccStatusChanged(Handler h, int what, Object obj) {
+        Registrant r = new Registrant (h, what, obj);
+        mIccStatusChangedRegistrants.add(r);
+    }
+
+2.在插卡开机或热插拔时，当 Modem 检卡成功后会主动上报 RIL_UNSOL_RESPONSE_SIM_STATUS_CHANGE 消息，通过 RIL 通知上层监听者 UiccController，后者在收到通知后会调用 getIccCardStatus 通过 RIL 向 Modem 主动获取SIM卡相关信息，在得到 RIL_REQUEST_GET_SIM_STATUS 返回后，调用 onGetIccCardStatusDone 进行后续处理。
+RIL.java
+case RIL_UNSOL_RESPONSE_SIM_STATUS_CHANGED:
+                if (RILJ_LOGD) unsljLog(response);
+
+                if (mIccStatusChangedRegistrants != null) {
+                    mIccStatusChangedRegistrants.notifyRegistrants();
+                }
+
+onGetIccCardStatusDone()
+mUiccCards[index] = new UiccCard(mContext, mCis[index], status, index);
+
+UiccCard.java
+update(Context c, CommandsInterface ci, IccCardStatus ics)
+mUiccApplications[i] = new UiccCardApplication(this,
+                                ics.mApplications[i], mContext, mCi);
+createAndUpdateCatService();
+
+UiccCardApplication.java
+mIccFh = createIccFileHandler(as.app_type);
+        mIccRecords = createIccRecords(as.app_type, mContext, mCi);
+notifyReadyRegistrantsIfNeeded(Registrant r)
+
+
+CatService.java
