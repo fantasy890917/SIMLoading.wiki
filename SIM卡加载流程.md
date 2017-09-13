@@ -1,4 +1,5 @@
 1. PhoneApp.java 启动
+
 @Override
     public void onCreate() {
         if (UserHandle.myUserId() == 0) {
